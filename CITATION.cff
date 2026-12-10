@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "NFT: Augmented Neural Fine-Tuning for Efficient Backdoor Purification"
+type: software
+authors:
+  - family-names: Karim
+    given-names: Nazmul
+  - family-names: Arafat
+    given-names: Abdullah Al
+  - family-names: Khalid
+    given-names: Umar
+  - family-names: Guo
+    given-names: Zhishan
+  - family-names: Rahnavard
+    given-names: Nazanin
+repository-code: "https://github.com/nazmul-karim170/NFT"
+license: MIT
+keywords:
+  - backdoor defense
+  - backdoor purification
+  - neural mask fine-tuning
+  - MixUp
+  - AI security
+preferred-citation:
+  type: conference-paper
+  title: "Augmented Neural Fine-Tuning for Efficient Backdoor Purification"
+  authors:
+    - family-names: Karim
+      given-names: Nazmul
+    - family-names: Arafat
+      given-names: Abdullah Al
+    - family-names: Khalid
+      given-names: Umar
+    - family-names: Guo
+      given-names: Zhishan
+    - family-names: Rahnavard
+      given-names: Nazanin
+  collection-title: "European Conference on Computer Vision (ECCV)"
+  year: 2024
+  url: "https://arxiv.org/abs/2407.10052"
+  identifiers:
+    - type: other
+      value: "arXiv:2407.10052"

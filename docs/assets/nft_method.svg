@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="980" height="430" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">NFT: Augmented Neural (mask) Fine-Tuning</text>
+
+  <!-- clean data + mixup -->
+  <rect x="20" y="70" width="180" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="110" y="98" text-anchor="middle" font-weight="bold" fill="#0f172a">Small clean set D_val</text>
+  <text x="110" y="118" text-anchor="middle" fill="#334155">1% of train, or 1 per class</text>
+
+  <rect x="20" y="180" width="180" height="80" rx="8" fill="#fef9c3" stroke="#a16207"/>
+  <text x="110" y="206" text-anchor="middle" font-weight="bold" fill="#0f172a">MixUp</text>
+  <text x="110" y="226" text-anchor="middle" fill="#334155">x = λx_i + (1−λ)x_j</text>
+  <text x="110" y="246" text-anchor="middle" fill="#334155">stands in for trigger synthesis</text>
+  <line x1="110" y1="140" x2="110" y2="178" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- model with masks -->
+  <rect x="240" y="60" width="300" height="210" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="390" y="86" text-anchor="middle" font-weight="bold" fill="#0f172a">Backdoored model θ (weights frozen)</text>
+  <g fill="#ffffff" stroke="#b91c1c">
+    <rect x="262" y="104" width="60" height="120" rx="5"/>
+    <rect x="340" y="104" width="60" height="120" rx="5"/>
+    <rect x="418" y="104" width="60" height="120" rx="5"/>
+  </g>
+  <text x="292" y="168" text-anchor="middle" fill="#334155">layer 1</text>
+  <text x="370" y="168" text-anchor="middle" fill="#334155">layer 2</text>
+  <text x="448" y="168" text-anchor="middle" fill="#334155">layer L</text>
+  <text x="292" y="190" text-anchor="middle" fill="#6d28d9">× M_1</text>
+  <text x="370" y="190" text-anchor="middle" fill="#6d28d9">× M_2</text>
+  <text x="448" y="190" text-anchor="middle" fill="#6d28d9">× M_L</text>
+  <text x="390" y="248" text-anchor="middle" fill="#334155">only the per-neuron masks M are learned</text>
+  <line x1="200" y1="220" x2="238" y2="190" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- objective -->
+  <rect x="580" y="60" width="240" height="210" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="700" y="86" text-anchor="middle" font-weight="bold" fill="#0f172a">Objective (Eq. 9)</text>
+  <text x="700" y="116" text-anchor="middle" font-size="14" fill="#0f172a">min_M  L_mix(θ * M, D_val)</text>
+  <text x="700" y="138" text-anchor="middle" font-size="14" fill="#0f172a">+ η_c · ||M_0 − M||_1</text>
+  <text x="595" y="172" fill="#334155">• mask regularizer keeps M near</text>
+  <text x="608" y="190" fill="#334155">M_0 = 1 (clean-accuracy retainer)</text>
+  <text x="595" y="216" fill="#334155">• constraint m_l in [μ(l), 1],</text>
+  <text x="608" y="234" fill="#334155">μ(l) = α·exp(−β·l)</text>
+  <line x1="540" y1="165" x2="578" y2="165" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- output -->
+  <rect x="850" y="130" width="115" height="70" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="907" y="158" text-anchor="middle" font-weight="bold" fill="#0f172a">Purified</text>
+  <text x="907" y="178" text-anchor="middle" fill="#334155">θ  *  M*</text>
+  <line x1="820" y1="165" x2="848" y2="165" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- notes -->
+  <rect x="20" y="300" width="945" height="105" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="40" y="328" font-weight="bold" fill="#0f172a">Why it works</text>
+  <text x="40" y="352" fill="#334155">• MixUp on clean data stands in for the unknown trigger distribution, so no adversarial trigger search is needed (Theorem 1).</text>
+  <text x="40" y="374" fill="#334155">• Tuning masks rather than weights avoids overfitting a tiny D_val; the layer-wise bound μ(l) shrinks the search space.</text>
+  <text x="40" y="396" fill="#334155">• Works even one-shot (1 sample per class); η_c = 5e-4 / n_c weakens as more clean samples are available.</text>
+</svg>
